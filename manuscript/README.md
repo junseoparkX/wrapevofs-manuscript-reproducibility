@@ -1,5 +1,5 @@
 # Manuscript
 
-[`source/`](source/) is the sole authoritative manuscript tree. It contains the current LaTeX entry points, compiled PDFs, publication figures, tables, aggregate source data, deterministic builders, formal locking documentation, and validation records.
+The [v21 release](v21/) includes the current illustrated manuscript and Supplementary Information as PDF and Word documents, along with their independently compilable LaTeX sources.
 
-Earlier manuscript states are available through Git history and are intentionally not duplicated in the working tree.
+The [analysis archive](source/) contains the v20 documents, aggregate results, figure builders, formal locking documentation and the validation records cited in v21.

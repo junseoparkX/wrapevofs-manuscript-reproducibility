@@ -65,3 +65,8 @@ manuscript/source/documentation/submission/latex/*
 !manuscript/source/documentation/submission/latex/Cover_Letter_Nature_Communications.tex
 !manuscript/source/documentation/submission/latex/Bio_and_Life_Sciences_Reporting_Summary.tex
 !manuscript/source/documentation/submission/latex/Code_and_Software_Submission_Checklist.tex
+
+# Checked v21 publication sources.
+!manuscript/v21/WrapEvoFS_v21_LaTeX.zip
+!manuscript/v21/source/*.bbl
+!manuscript/v21/supplementary_source/*.bbl

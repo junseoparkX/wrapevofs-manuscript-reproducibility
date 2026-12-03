@@ -1,0 +1,112 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\eprint}[2][]{\url{#2}}
+
+\bibitem{ref36}
+\bibinfo{author}{Nogueira, S.}, \bibinfo{author}{Sechidis, K.} \&
+  \bibinfo{author}{Brown, G.}
+\newblock \bibinfo{title}{On the stability of feature selection algorithms}.
+\newblock \emph{\bibinfo{journal}{J. Mach. Learn. Res.}}
+  \textbf{\bibinfo{volume}{18}}, \bibinfo{pages}{1--54} (\bibinfo{year}{2018}).
+
+\bibitem{ref51}
+\bibinfo{author}{Li, X.}, \bibinfo{author}{Morgan, P.~S.},
+  \bibinfo{author}{Ashburner, J.}, \bibinfo{author}{Smith, J.} \&
+  \bibinfo{author}{Rorden, C.}
+\newblock \bibinfo{title}{The first step for neuroimaging data analysis:
+  {DICOM} to {NIfTI} conversion}.
+\newblock \emph{\bibinfo{journal}{J. Neurosci. Methods}}
+  \textbf{\bibinfo{volume}{264}}, \bibinfo{pages}{47--56}
+  (\bibinfo{year}{2016}).
+
+\bibitem{ref50}
+\bibinfo{author}{Bouget, D.} \emph{et~al.}
+\newblock \bibinfo{title}{Raidionics: an open software for pre- and
+  postoperative central nervous system tumor segmentation and standardized
+  reporting}.
+\newblock \emph{\bibinfo{journal}{Sci. Rep.}} \textbf{\bibinfo{volume}{13}},
+  \bibinfo{pages}{15570} (\bibinfo{year}{2023}).
+
+\bibitem{ref43}
+\bibinfo{author}{van Griethuysen, J. J.~M.} \emph{et~al.}
+\newblock \bibinfo{title}{Computational radiomics system to decode the
+  radiographic phenotype}.
+\newblock \emph{\bibinfo{journal}{Cancer Res.}} \textbf{\bibinfo{volume}{77}},
+  \bibinfo{pages}{e104--e107} (\bibinfo{year}{2017}).
+
+\bibitem{ref53}
+\bibinfo{author}{Hastie, T.}, \bibinfo{author}{Tibshirani, R.} \&
+  \bibinfo{author}{Friedman, J.}
+\newblock \emph{\bibinfo{title}{The Elements of Statistical Learning: Data
+  Mining, Inference, and Prediction}} (\bibinfo{publisher}{Springer},
+  \bibinfo{address}{New York}, \bibinfo{year}{2009}), \bibinfo{edition}{2} edn.
+
+\bibitem{ref20}
+\bibinfo{author}{Weiner, M.~W.} \emph{et~al.}
+\newblock \bibinfo{title}{The alzheimer's disease neuroimaging initiative:
+  progress report and future plans}.
+\newblock \emph{\bibinfo{journal}{Alzheimers Dement.}}
+  \textbf{\bibinfo{volume}{6}}, \bibinfo{pages}{202--211.e7}
+  (\bibinfo{year}{2010}).
+
+\bibitem{ref21}
+\bibinfo{author}{Petersen, R.~C.} \emph{et~al.}
+\newblock \bibinfo{title}{Alzheimer's disease neuroimaging initiative (adni):
+  clinical characterization}.
+\newblock \emph{\bibinfo{journal}{Neurology}} \textbf{\bibinfo{volume}{74}},
+  \bibinfo{pages}{201--209} (\bibinfo{year}{2010}).
+
+\bibitem{ref37}
+\bibinfo{author}{Reddy, J.~S.}, \bibinfo{author}{Heath, L.},
+  \bibinfo{author}{Vander~Linden, A.}, \bibinfo{author}{Allen, M.}
+  \emph{et~al.}
+\newblock \bibinfo{title}{Bridging the gap: Multi-omics profiling of brain
+  tissue in alzheimer's disease and older controls in multi-ethnic
+  populations}.
+\newblock \emph{\bibinfo{journal}{Alzheimer's \& Dementia}}
+  \textbf{\bibinfo{volume}{20}}, \bibinfo{pages}{7174--7192}
+  (\bibinfo{year}{2024}).
+
+\bibitem{ref23}
+\bibinfo{author}{Xiong, Y.} \emph{et~al.}
+\newblock \bibinfo{title}{Multi-dimensional omics characterization in
+  glioblastoma identifies the purity-associated pattern and prognostic gene
+  signatures}.
+\newblock \emph{\bibinfo{journal}{Cancer Cell Int.}}
+  \textbf{\bibinfo{volume}{20}}, \bibinfo{pages}{37} (\bibinfo{year}{2020}).
+
+\bibitem{ref44}
+\bibinfo{author}{{The Cancer Genome Atlas Research Network}}.
+\newblock \bibinfo{title}{Comprehensive genomic characterization defines human
+  glioblastoma genes and core pathways}.
+\newblock \emph{\bibinfo{journal}{Nature}} \textbf{\bibinfo{volume}{455}},
+  \bibinfo{pages}{1061--1068} (\bibinfo{year}{2008}).
+
+\bibitem{ref45}
+\bibinfo{author}{{The Cancer Genome Atlas Research Network}}.
+\newblock \bibinfo{title}{Comprehensive, integrative genomic analysis of
+  diffuse lower-grade gliomas}.
+\newblock \emph{\bibinfo{journal}{N. Engl. J. Med.}}
+  \textbf{\bibinfo{volume}{372}}, \bibinfo{pages}{2481--2498}
+  (\bibinfo{year}{2015}).
+
+\bibitem{ref41}
+\bibinfo{author}{Zwanenburg, A.} \emph{et~al.}
+\newblock \bibinfo{title}{Assessing robustness of radiomic features by image
+  perturbation}.
+\newblock \emph{\bibinfo{journal}{Sci. Rep.}} \textbf{\bibinfo{volume}{9}},
+  \bibinfo{pages}{614} (\bibinfo{year}{2019}).
+
+\bibitem{ref42}
+\bibinfo{author}{Zwanenburg, A.}, \bibinfo{author}{Valli{\`e}res, M.},
+  \bibinfo{author}{Abdalah, M.~A.} \emph{et~al.}
+\newblock \bibinfo{title}{The image biomarker standardisation initiative:
+  Standardized quantitative radiomics for high-throughput image-based
+  phenotyping}.
+\newblock \emph{\bibinfo{journal}{Radiology}} \textbf{\bibinfo{volume}{295}},
+  \bibinfo{pages}{328--338} (\bibinfo{year}{2020}).
+
+\end{thebibliography}

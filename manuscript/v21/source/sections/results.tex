@@ -1,0 +1,62 @@
+\section{Results}
+
+\subsection{Choosing one signature from five candidates}
+
+The TCGA glioma benchmark evaluated discrimination among four historical histological types in 491 participants using two repeats of five-fold outer cross-validation. Each outer-training set yielded five candidates per screening branch, giving 30 banks and 150 candidates across three branches. AMP-AD supplied a separate four-center test of frozen signatures. The endpoints, sample sizes and predictor inventories for the five cohorts are given in \Cref{tab:main1}.
+
+\input{figure_blocks/table1}
+
+The four locking rules differ in their use of score ranks and feature overlap. The regret-constrained rule first identifies candidates within the declared tolerance of the best development score, then selects the candidate with the greatest mean Jaccard overlap with its eligible peers (\Cref{tab:locking-rule-distinction}).
+
+\input{figure_blocks/table2}
+
+In the SVM-L1 branch of TCGA outer repeat 1, fold 1, run 2 scored highest at 0.88395. A tolerance of 0.01 admitted four candidates scoring at least 0.87395. Run 1 scored 0.88147 and had the largest mean overlap, 0.15714, compared with 0.11429 for run 2. Selecting run 1 cost 0.00248 in development score. The two 15-transcript panels shared five features, including \emph{LAYN} and \emph{MIA} (\Cref{fig:tcga-nested}a,b and Supplementary Fig.~S5).
+
+\input{figure_blocks/fig2}
+
+Across all 30 banks, locking changed the highest-score choice 11 times. All 11 increased within-pool mean overlap, by a median of 0.0429. The largest selected score gap was 0.00978. The top-three and unrestricted medoids exceeded 0.01 in five and 14 banks, respectively. Mean Jaccard was 0.115 among candidates within banks and 0.0357 among locked signatures across folds. Of 42 fold pairs with smaller-to-larger size ratios of at least 0.90, 33 had Jaccard at most 0.05 (\Cref{fig:tcga-nested}c,d and Supplementary Fig.~S6).
+
+\subsection{Predictive cost of compression}
+
+In SVM-L1, XGBoost and Boruta-RF order, Direct screening retained means of 81, 100 and 100 features. Locked signatures contained 14.6, 20.0 and 18.0 features, an 80--82\% reduction over the complete pipeline of screening, RFECV-guided search and locking. RFECV-only retained 12.7, 19.4 and 8.8. With a common final random forest, mean repeat-specific out-of-fold macro AUROCs were 0.827, 0.827 and 0.828 for locked signatures and 0.840, 0.831 and 0.843 for Direct (\Cref{fig:tcga-benchmark}a).
+
+\input{figure_blocks/fig3}
+
+Paired locked-minus-Direct AUROC differences were $-0.0132$ (95\% CI $-0.0242$ to $-0.0031$), $-0.0043$ ($-0.0144$ to $+0.0063$) and $-0.0156$ ($-0.0249$ to $-0.0062$), respectively. Against RFECV-only, differences were $-0.0108$, $+0.0012$ and $+0.0054$, with all three intervals crossing zero. The 2,000 class-stratified participant resamples retained both predictions per participant. Intervals condition on the fitted models and partitions (\Cref{fig:tcga-benchmark}b,c and Supplementary Fig.~S7).
+
+All three paired AUROC intervals included zero when the highest-scoring candidate from the same bank was the comparator. At its native size, Elastic Net retained 60--77 features and achieved higher AUROC than WrapEvoFS in the SVM-L1 and Boruta-RF branches. At matched counts, SVM-L1 favored WrapEvoFS over Elastic Net by 0.0176 (0.0008 to 0.0341) and over stability selection by 0.0261 (0.0082 to 0.0434). These exploratory intervals were nominal. For both comparators they included zero in the other branches (\Cref{fig:tcga-benchmark}c,d). Supplementary Fig.~S8 gives the corresponding precision--recall, balanced accuracy and feature-count results. Across five random banks per condition, matched for feature count and number of locking evaluations, mean locked-minus-random AUROC differences were $-0.0018$, $+0.0102$ and $-0.0043$ (\Cref{fig:tcga-benchmark}d).
+
+The choice among five candidates spanned a mean outer-test AUROC range of 0.0309. Retrospectively choosing a candidate on half of each outer-test fold gave mean AUROC 0.8493 on the selection half and 0.8239 on the other half, a paired difference of 0.0253 across 200 stratified splits per bank evaluated in both directions (Supplementary Table~S31c).
+
+\subsection{Agreement across independent searches}
+
+On one fixed TCGA training partition of 392 participants, 240 independently seeded searches yielded four 20-candidate banks per branch, also evaluated at sizes 5 and 10. With candidate-specific evaluator seeds, regret-constrained minus highest-score differences in mean between-bank Jaccard were $-0.0087$, $-0.0105$ and $-0.0181$ at sizes 5, 10 and 20. Exact between-bank agreement was zero for both rules at each size. When all candidates shared one evaluator seed, the corresponding differences were $-0.0223$, $+0.0025$ and $+0.0003$ (Supplementary Table~S33). Regrouping these runs for exploratory calibration gave branch-specific tolerances of 0.0100, 0.0075 and 0.0075. All paired held-out AUROC intervals comparing calibration with the fixed allowance included zero (Supplementary Table~S32).
+
+Reweighting development folds while keeping candidates fixed also changed selections. Across 30 TCGA and 24 AMP-AD banks, fold-bootstrap weights reproduced the original lock in 62.5\% of cases for regret-constrained selection and 65.4\% for highest score (Supplementary Fig.~S29).
+
+\subsection{Frozen signatures at four centers}
+
+AMP-AD contributed 527 participants from Emory (80), Mayo (217), Mount Sinai (52) and Rush (178). The 24 signatures were frozen before their respective centers were evaluated. Pooled AUROC differences ranged from $-0.0404$ to $+0.0480$ against RFECV-only and from $-0.0311$ to $+0.0176$ against the original top-three medoid. Four of six RFECV-only intervals and five of six top-three intervals included zero (\Cref{fig:ampad-postfreeze}a,b and Supplementary Fig.~S9).
+
+\input{figure_blocks/fig4}
+
+For XGBoost/Small versus RFECV-only, pooling predictions gave an AUROC difference of $+0.0480$ (95\% CI $+0.0253$ to $+0.0704$). Giving each of the four within-center contrasts equal weight yielded $+0.0098$ ($-0.0198$ to $+0.0412$). The pooled estimate includes comparisons across centers. Equal weighting summarizes discrimination within the four observed centers (\Cref{fig:ampad-postfreeze}b,c).
+
+\subsection{Departures from the target feature count}
+\label{sec:objective-verification}
+
+The original Rush/SVM-L1/Small signature contained 84 features against a target of three. Zero truncation flattened every candidate's fitness in 245 of 250 generations (Supplementary Fig.~S1). We paired 120 corrected-objective runs with archived runs across 24 development configurations (\Cref{fig:updated-verification}a,b and Supplementary Fig.~S2).
+
+\input{figure_blocks/fig5}
+
+The summed absolute target-count deviation fell from 216 to 137. Twelve configurations improved, six were unchanged and six worsened. Rush/SVM-L1/Small accounted for 56 of the reduction of 79. Across all runs, generations meeting the legacy zero-truncation diagnostic fell from 673 to 333. On fixed banks, replacing top-three with regret-constrained locking reduced the maximum score gap from 0.02111 to 0.00729 for the original objective and from 0.01525 to 0.00835 for the corrected objective (\Cref{fig:updated-verification}c,d).
+
+\subsection{Simulation and secondary applications}
+
+Of 4,995,000 simulated banks, 1,620,000 formed the primary five-candidate grid. Regret-constrained locking reduced mean hidden-oracle regret versus highest score in all 54 scenarios with aligned or competing candidate topology and a score-noise ratio of at least one. Lower regret coincided with greater overlap in 91 of 162 scenarios. Across the full primary grid, mean oracle regret was 0.00259 for regret-constrained locking and 0.00222 for highest score (Supplementary Fig.~S28).
+
+In ADNI, all nine primary paired performance intervals included zero (Supplementary Fig.~S10). Class-specific errors (Supplementary Fig.~S11) and cross-branch feature overlap (Supplementary Fig.~S12) characterize the same archived signatures.
+
+The CGGA fixed split provided held-out discrimination estimates (Supplementary Fig.~S15). Five-run comparisons measured seed agreement and the effect of size guidance (Supplementary Figs.~S16--S17). All 15 common-estimator AUROC intervals included zero (Supplementary Fig.~S18). Re-locking five saved development banks changed all five SVM-L1 selections (Supplementary Fig.~S19). In VGH, both radiomics feature spaces shared participants. Six locks incurred zero development-score gap and all paired held-out AUROC intervals included zero (Supplementary Fig.~S20).
+
+In ADNI, the full-feature Bayesian model provided a predictive reference (Supplementary Fig.~S24). Training-only STABL and WrapEvoFS shared five features (Supplementary Fig.~S26). The resulting 81-feature union supplied the restricted model for four-chain diagnostics (Supplementary Fig.~S25) and held-out prediction and posterior comparisons (Supplementary Fig.~S27).

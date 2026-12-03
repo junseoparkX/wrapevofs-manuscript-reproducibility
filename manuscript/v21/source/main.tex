@@ -1,0 +1,38 @@
+\documentclass[11pt,letterpaper]{article}
+\input{manuscript_preamble}
+\input{figure_blocks/submission_layout}
+\hypersetup{pdftitle={WrapEvoFS enables auditable feature compression with regret-constrained representative locking},pdfauthor={Junseo Park, Emma Schmidt, Shuxin Chi, Mostafa Fatehi Hassanabad, Leonard J. Foster, Huan Zhong}}
+
+\begin{document}
+\WrapEvoFSTitlePage{Problem solving protocols}{}
+\doublespacing
+\modulolinenumbers[1]
+\linenumbers
+
+\begin{abstract}
+Repeated feature searches in omics studies can return different gene sets with similar scores. WrapEvoFS selects one set before the investigator sees validation outcomes. The analyst specifies the largest acceptable gap from the best development score. Among candidates within that gap, the procedure selects the set with the greatest mean feature overlap with the other eligible candidates. We evaluated the workflow in 491 participants with glioma using two repeats of nested five-fold cross-validation. Each of 30 candidate banks contained five sets. At a tolerance of 0.01, the procedure chose a set other than the highest-scoring one in 11 banks. Selecting by overlap among the top three candidates exceeded the tolerance in five banks. Selecting by overlap among all five exceeded it in 14. Across three screens, the full workflow retained 80--82\% fewer features than screening alone. The corresponding macro areas under the receiver operating characteristic curve were 0.827--0.828 and 0.831--0.843. On one fixed development partition, selection did not consistently improve agreement between independent searches. Another analyst can reproduce the choice from the saved candidates, development scores and tolerance. The held-out AUROCs quantify the predictive cost of compression.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad feature selection, molecular signatures, multi-omics, genetic algorithms, cross-validation, reproducibility
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\section*{Key Points}
+\begin{itemize}
+\item Before viewing held-out outcomes, choose how much development score can be exchanged for agreement among candidate feature sets.
+\item In nested glioma analyses, the procedure changed 11 of 30 highest-score choices. The full workflow used 80--82\% fewer features than screening alone, with AUROC lower by 0.004--0.016.
+\item A representative signature can be identified within one set of repeated searches even when new searches on the same participants select different features.
+\end{itemize}
+\input{sections/end_matter}
+
+\FloatBarrier
+\begin{singlespace}
+\small
+\ifBiBReview\setlength{\bibsep}{2pt}\else\setlength{\bibsep}{0pt}\fi
+\bibliographystyle{vancouver}
+\bibliography{references}
+\end{singlespace}
+\BiBPrintLegends
+\end{document}

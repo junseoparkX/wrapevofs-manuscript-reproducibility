@@ -14,25 +14,24 @@ The maintained Python implementation is available from the
 [GitHub Release v0.3.0](https://github.com/junseoparkX/wrapevofs-package/releases/tag/v0.3.0),
 and [PyPI](https://pypi.org/project/wrapevofs/0.3.0/).
 
-Current manuscript: **v20, 12 November 2026**. The article foregrounds compact, auditable signature selection and its predictive trade-offs. The original protocol-defined comparison of independent seed banks is now reported in full (Table S33): it did not demonstrate improved agreement over highest-score selection. Exploratory tolerance calibration of the same 240 runs is a short follow-up in the article, with complete methods, unchanged AUROC contrasts, and breakpoint sensitivity in S1.15 and S32. Learned grid tolerances were 0.0075--0.01, near the fixed reference of 0.01, at a cost of 80 GA searches per branch. No predictive or reproducibility superiority is established.
-
-The main and Supplementary PDFs and reporting forms have been rebuilt and visually checked. The correction preserves all feature masks, scores, predictions and confidence intervals; one descriptive target-count export is explicitly corrected with its original retained.
+The current manuscript is **v21, 2 December 2026**. It reports how a development-score tolerance guides the selection of one representative feature set and quantifies the change in held-out discrimination after compression.
 
 ## Submission files
 
-- [Main article](manuscript/source/main.pdf): 19 pages, five main figures, and two main tables.
-- [Supplementary Information](manuscript/source/supplementary_information.pdf): 63 pages, Supplementary Figures S1--S29, and Supplementary Tables S1--S33.
+- [Main article, illustrated PDF](manuscript/v21/WrapEvoFS_v21_Manuscript.pdf) and [editable Word document](manuscript/v21/WrapEvoFS_v21_Manuscript.docx). The PDF has 22 pages, five figures and two tables.
+- [Supplementary Information, PDF](manuscript/v21/WrapEvoFS_v21_Supplementary.pdf) and [editable Word document](manuscript/v21/WrapEvoFS_v21_Supplementary.docx). The PDF has 65 pages, 29 supplementary figures and 33 supplementary tables.
+- [v21 LaTeX bundle](manuscript/v21/WrapEvoFS_v21_LaTeX.zip), [build instructions](manuscript/v21/README.md) and [file checksums](manuscript/v21/SHA256SUMS).
 - [Source Data](manuscript/source/documentation/submission/WrapEvoFS_Source_Data.xlsx): display-indexed reference source data; new S32 and S33 observations are supplied in their separate CSV folders.
 - [Calibration inputs, results, and portable script](manuscript/source/supplementary_data/tolerance_calibration/): candidate masks/development scores and all-policy results without participant records.
 - [Protocol-defined seed-bank comparison](manuscript/source/supplementary_data/seed_bank_reproducibility/): frozen protocol/code, all 108 pairs, both scorers, and independent reconstruction for S33.
-- [LaTeX source](manuscript/source/): independently compilable main and Supplementary entry points.
-- [Current version manifest](manuscript/source/CURRENT_MANUSCRIPT.json): frozen source/artwork hashes and version-specific page/display counts.
+- [v20 analysis and document manifest](manuscript/source/CURRENT_MANUSCRIPT.json) and [archived validation records](manuscript/source/documentation/).
 - [Display map](manuscript/source/documentation/DISPLAY_MAP.md) and [figure-source manifest](manuscript/source/documentation/FIGURE_SOURCE_DATA_MANIFEST.csv): claim-to-display and display-to-source mappings.
 
 ## Repository structure
 
 ```text
-manuscript/source/
+manuscript/v21/               current PDFs, Word documents and LaTeX source
+manuscript/source/            v20 documents and the underlying analysis archive
 |-- main.tex, supplementary_information.tex
 |-- main.pdf, supplementary_information.pdf
 |-- sections/                 manuscript text

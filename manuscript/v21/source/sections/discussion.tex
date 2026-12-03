@@ -1,0 +1,13 @@
+\section{Discussion}
+
+In TCGA, choosing the most representative set within the score tolerance changed the highest-score choice in 11 of 30 candidate banks. Greater overlap with the eligible alternatives follows from the selection rule. All 30 regret-constrained selections stayed within the 0.01 development-score tolerance. The top-three medoid exceeded it in 5 banks and the unrestricted medoid in 14.
+
+In two of three branches the paired 95\% interval for the AUROC difference from Direct screening lay below zero. All three intervals comparing the workflow with RFECV alone included zero. A laboratory can use these estimates to weigh the measurements saved against the discrimination observed in this cohort. Clinical noninferiority would require a justified margin and a study designed to test it \citep{ref19}.
+
+Five candidates sample only a small part of the search space. In 240 new runs on one development partition, agreement between independently generated banks did not consistently improve. Neither rule reproduced an identical feature set across banks. In simulation, overlap helped recover high-utility candidates when scores were noisy and shared features were informative. Across the full five-candidate simulation grid, the highest-score rule had lower mean hidden regret. Thus, a set can represent its peers in a given search while its performance and feature identity in later searches remain uncertain.
+
+The four held-out AMP-AD centers differed in size and case mix. Pooling predictions across centers and averaging the four within-center differences equally answer different questions. For the XGBoost comparison with the smaller feature cap, the pooled AUROC gain was 0.0480 and the equal-center gain was 0.0098. Only the pooled interval excluded zero.
+
+The nested TCGA estimates apply to its supplied feature universe and historical histology labels. In the other datasets, screening on the development sample preceded the folds used for candidate scoring. Those scores served as selection criteria, and the fixed splits and retrospective comparisons provide limited evidence about transport to new populations. The radiomics analysis also used automatic regions without expert adjudication. Establishing a biomarker would require independent biological replication, and evaluating a clinical assay would require a cohort and endpoint appropriate to that use \citep{ref07}.
+
+For a new application, retain the feature universe, each candidate mask, its development score, the allowed score gap and the identity of the run chosen before testing. With these records, another investigator can reproduce the choice, compare it with the highest-scoring run and judge whether its predictive cost is acceptable for the next experiment.

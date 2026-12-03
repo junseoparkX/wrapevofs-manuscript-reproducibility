@@ -1,0 +1,44 @@
+% main.tex marks placements and prints legends at the end. review.tex embeds the assets.
+\newif\ifBiBReview
+\ifdefined\showreviewart\BiBReviewtrue\fi
+
+\newcommand{\BiBAltText}[1]{%
+  \par\smallskip{\raggedright\noindent Alt text: #1\par}}
+
+\newcommand{\BiBFigure}[2]{%
+  \ifBiBReview
+    \begin{figure}[!htbp]
+      \centering\renewcommand{\baselinestretch}{1}\small
+      \captionsetup{font=small,labelfont=normalfont,labelsep=period,skip=5pt}%
+      \includegraphics[width=170mm]{figures/fig#1.pdf}%
+      \input{figure_blocks/legend#1}%
+      \label{#2}%
+    \end{figure}%
+  \else
+    \par\smallskip\noindent\refstepcounter{figure}\label{#2}%
+    \hyperlink{bib-legend-#1}{[Figure \thefigure{} near here]}\par\smallskip
+  \fi}
+
+\newcommand{\BiBTable}[2]{%
+  \ifBiBReview
+    \input{#2}%
+  \else
+    \par\smallskip\noindent\refstepcounter{table}\label{#1}%
+    [Table \thetable{} near here]\par\smallskip
+  \fi}
+
+\newcommand{\BiBPrintLegend}[1]{%
+  \par\addvspace{4pt}\noindent
+  \begin{minipage}{\linewidth}\singlespacing\fontsize{9.5}{11.4}\selectfont
+    \renewcommand{\caption}[1]{\hypertarget{bib-legend-#1}{}\noindent Figure #1. ##1\par}%
+    \input{figure_blocks/legend#1}%
+  \end{minipage}\par}
+
+\newcommand{\BiBPrintLegends}{%
+  \ifBiBReview\else
+    \clearpage\nolinenumbers
+    \section*{Figure legends}%
+    \pdfbookmark[1]{Figure legends}{bib-figure-legends}%
+    \BiBPrintLegend{1}\BiBPrintLegend{2}\BiBPrintLegend{3}%
+    \BiBPrintLegend{4}\BiBPrintLegend{5}%
+  \fi}

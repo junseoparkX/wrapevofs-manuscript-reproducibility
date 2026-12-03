@@ -1,4 +1,6 @@
-# Reproduce the v20 manuscript
+# Reproduce the WrapEvoFS manuscript
+
+The [v21 build instructions and checksums](manuscript/v21/) cover the current illustrated manuscript and Supplementary Information. The following procedures reproduce the archived v20 analyses and figures.
 
 ## Install
 

@@ -1,0 +1,141 @@
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \DeclareUnicodeCharacter{0302}{\begingroup\setbox0=\hbox{R}%
+    \llap{\makebox[\wd0][c]{\raisebox{.65ex}[0pt][0pt]{\^{}}}}\endgroup}
+\fi
+\usepackage[left=18mm,right=18mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath,bm}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\usepackage[square,numbers,sort&compress]{natbib}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage[left]{lineno}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\usepackage[nameinlink]{cleveref}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.65em}{0.25em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{1em}
+\setlength{\LTpre}{0.45em}
+\setlength{\LTpost}{0.65em}
+\setlist{nosep}
+\pagestyle{plain}
+\newcounter{algorithm}
+\renewcommand{\thealgorithm}{\arabic{algorithm}}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\Crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\newcommand{\keywords}[1]{\par\smallskip\noindent\textbf{Keywords:} \textit{#1}}
+\newcommand{\supplementarytablesection}[1]{\par\noindent{\footnotesize\bfseries #1}\par\smallskip}
+\AtBeginEnvironment{thebibliography}{\sloppy}
+
+\newcommand{\WrapEvoFSTitleText}{WrapEvoFS enables auditable feature compression with regret-constrained representative locking}
+\newcommand{\WrapEvoFSTitlePage}[2]{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+  \color{black}
+  \vspace*{0.35em}
+  \ifstrempty{#1}{}{%
+    {\fontsize{15}{18}\selectfont\sffamily\bfseries #1\par}
+    \vspace{1.2em}}
+  \begin{minipage}{0.90\textwidth}
+  \centering
+  {\fontsize{20}{24}\selectfont\sffamily\bfseries \WrapEvoFSTitleText\par}
+  \end{minipage}\par
+  \vspace{1.8em}
+  {\fontsize{11}{15}\selectfont
+    Junseo Park~\orcidlink{0009-0002-4385-6987}\textsuperscript{1,2},
+    Emma Schmidt\textsuperscript{4,5},
+    Shuxin Chi~\orcidlink{0009-0007-2785-6019}\textsuperscript{2,3},\\[0.12em]
+    Mostafa Fatehi Hassanabad\textsuperscript{4,5},
+    Leonard J. Foster~\orcidlink{0000-0001-8551-4817}\textsuperscript{2,3,\ensuremath{\dagger}},
+    Huan Zhong~\orcidlink{0000-0002-7294-2254}\textsuperscript{2,3,*}\par}
+  \vspace{0.45em}
+  {\small\itshape for the Alzheimer's Disease Neuroimaging Initiative\textsuperscript{\ensuremath{\ddagger}}\par}
+  \vspace{1.2em}
+  \rule{0.90\textwidth}{0.55pt}
+  \vspace{0.95em}
+  \begin{minipage}{0.90\textwidth}
+  \footnotesize\setlength{\parindent}{0pt}
+  {\small\sffamily\bfseries\textls[25]{Affiliations}}\par\smallskip
+  \begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash}p{1.3em}@{\hspace{0.35em}}X@{}}
+  \textsuperscript{1} & Department of Computer Science, University of British Columbia, Vancouver, BC, Canada\\
+  \textsuperscript{2} & Michael Smith Laboratories, University of British Columbia, Vancouver, BC, Canada\\
+  \textsuperscript{3} & Department of Biochemistry \& Molecular Biology, Faculty of Medicine, University of British Columbia, Vancouver, BC, Canada\\
+  \textsuperscript{4} & Division of Neurosurgery, Department of Surgery, Faculty of Medicine, University of British Columbia, Vancouver, BC, Canada\\
+  \textsuperscript{5} & Vancouver General Hospital, Vancouver Coastal Health, Vancouver, BC, Canada
+  \end{tabularx}
+  \end{minipage}
+  \vspace{0.95em}
+  \begin{minipage}{0.90\textwidth}
+  {\footnotesize\setlength{\parindent}{0pt}
+  {\small\sffamily\bfseries\textls[25]{Author email addresses}}\par\smallskip
+  \begin{tabularx}{\textwidth}{@{}lX@{\hspace{1.2em}}lX@{}}
+  Junseo Park & \href{mailto:junseoparkj@gmail.com}{junseoparkj@gmail.com} & Emma Schmidt & \href{mailto:emma8s@student.ubc.ca}{emma8s@student.ubc.ca}\\
+  Shuxin Chi & \href{mailto:lucyc910@student.ubc.ca}{lucyc910@student.ubc.ca} & Mostafa Fatehi Hassanabad & \href{mailto:mostafa.fatehi@vch.ca}{mostafa.fatehi@vch.ca}\\
+  Leonard J. Foster & \href{mailto:foster@msl.ubc.ca}{foster@msl.ubc.ca} & Huan Zhong & \href{mailto:huan.zhong@ubc.ca}{huan.zhong@ubc.ca}
+  \end{tabularx}\par
+  \medskip
+  {\small\sffamily\bfseries\textls[25]{Correspondence}}\par\smallskip
+  \textsuperscript{*}Huan Zhong, corresponding author (\href{mailto:huan.zhong@ubc.ca}{huan.zhong@ubc.ca})\par
+  \textsuperscript{\ensuremath{\dagger}}Leonard J. Foster, co-corresponding author (\href{mailto:foster@msl.ubc.ca}{foster@msl.ubc.ca})\par
+  \medskip
+  {\scriptsize\textsuperscript{\ensuremath{\ddagger}}Data used in preparation of this article were obtained from the
+  Alzheimer's Disease Neuroimaging Initiative (ADNI) database
+  (\href{https://adni.loni.usc.edu/}{adni.loni.usc.edu}). The investigators within ADNI contributed to the design
+  and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report.
+  The complete investigator list is available in the
+  \href{https://adni.loni.usc.edu/wp-content/uploads/how_to_apply/ADNI_Acknowledgement_List.pdf}{ADNI acknowledgement list}.\par}}
+  \end{minipage}
+  \ifstrempty{#2}{}{%
+    \vspace{1em}
+    \begin{minipage}{0.90\textwidth}
+    {\small\setlength{\parindent}{0pt}{\sffamily\bfseries\textls[25]{Contents}}\par\smallskip #2\par}
+    \end{minipage}}
+  \vspace{0.9em}
+  \vfill
+  \end{center}
+  \end{titlepage}
+  \hypersetup{pageanchor=true}%
+}
+
+\newcommand{\supplementarysetup}{%
+  \setcounter{section}{0}\renewcommand{\thesection}{S\arabic{section}}%
+  \setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}%
+  \setcounter{table}{0}\renewcommand{\thetable}{S\arabic{table}}%
+  \setcounter{algorithm}{0}\renewcommand{\thealgorithm}{S\arabic{algorithm}}%
+  \renewcommand{\theHsection}{suppsection.\arabic{section}}%
+  \renewcommand{\theHfigure}{suppfigure.\arabic{figure}}%
+  \renewcommand{\theHtable}{supptable.\arabic{table}}%
+  \renewcommand{\figurename}{Supplementary Figure}%
+  \renewcommand{\tablename}{Supplementary Table}%
+  \crefname{figure}{Supplementary Fig.}{Supplementary Figs.}%
+  \Crefname{figure}{Supplementary Figure}{Supplementary Figures}%
+  \crefname{table}{Supplementary Table}{Supplementary Tables}%
+  \Crefname{table}{Supplementary Table}{Supplementary Tables}%
+  \crefname{algorithm}{Supplementary Algorithm}{Supplementary Algorithms}%
+  \Crefname{algorithm}{Supplementary Algorithm}{Supplementary Algorithms}%
+}

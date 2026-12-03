@@ -1,0 +1,50 @@
+\FloatBarrier
+\section*{Acknowledgements}
+
+We thank Selina Parmar for providing the CGGA data, Ruihan Xu for providing the ADNI-derived and AMP-AD data, and Cecilia Liang for identifying, organizing, and sharing the processed TCGA GBM/LGG multi-omics dataset used in this study.
+
+Data used in preparation of this article were obtained from the Alzheimer's Disease Neuroimaging Initiative (ADNI) database. The investigators within ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in the analysis or writing of this report. Data collection and sharing for ADNI is funded by the National Institute on Aging (National Institutes of Health Grant U19AG024904); the grantee organization is the Northern California Institute for Research and Education. ADNI has also received support from the National Institute of Biomedical Imaging and Bioengineering, the Canadian Institutes of Health Research, and private-sector contributions facilitated by the Foundation for the National Institutes of Health, including AbbVie; Alzheimer's Association; Alzheimer's Drug Discovery Foundation; Araclon Biotech; BioClinica; Biogen; Bristol-Myers Squibb; CereSpir; Cogstate; Eisai; Elan Pharmaceuticals; Eli Lilly; EuroImmun; F. Hoffmann-La Roche and Genentech; Fujirebio; GE Healthcare; IXICO; Janssen Alzheimer Immunotherapy Research and Development; Johnson \& Johnson Pharmaceutical Research and Development; Lumosity; Lundbeck; Merck; Meso Scale Diagnostics; NeuroRx Research; Neurotrack Technologies; Novartis Pharmaceuticals; Pfizer; Piramal Imaging; Servier; Takeda Pharmaceutical; and Transition Therapeutics. Data collection and sharing for the metabolomics component were also funded by the Alzheimer's Disease Metabolomics Consortium through National Institute on Aging grants R01AG046171, RF1AG051550, and 3U01AG024904-09S4.
+
+The results published here are in whole or in part based on data obtained from the AD Knowledge Portal. The data available through the portal would not be possible without the participation of research volunteers and the contributions of collaborating researchers. Data generation for the AMP-AD Diverse Cohorts Study was supported by National Institutes of Health grants U01AG046139, U01AG046170, U01AG061357, U01AG061356, U01AG061359, and R01AG067025.
+
+\subsection*{Use of generative AI}
+OpenAI's ChatGPT was used for coding assistance and grammar editing. The authors reviewed and verified all resulting changes and take full responsibility for the submitted work.
+
+\section*{Funding}
+
+The WrapEvoFS software development and analyses reported in this Article received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The grants acknowledged above supported collection and sharing of the source-cohort data.
+
+\Needspace{4\baselineskip}
+\section*{Author contributions}
+
+J.P. performed conceptualization, methodology, software development, validation, formal analysis, investigation, data curation, DICOM de-identification, radiomics data generation, visualization, and writing of the original draft. L.J.F. and H.Z. provided supervision; H.Z. also provided project administration and serves as corresponding author, and L.J.F. serves as co-corresponding author. M.F.H., E.S., and S.C. contributed the patient DICOM dataset and associated clinical metadata for the VGH brain-tumour radiomics cohort, supported the ethics and consent documentation, and contributed to resources and data curation. S.C. additionally coordinated collaboration with the VGH team. J.P., L.J.F., M.F.H., E.S., and H.Z. contributed to review and editing. The authors take responsibility for the work.
+
+\section*{Competing interests}
+
+The authors declare no competing interests.
+
+
+\section*{Ethics and consent}
+These secondary analyses involved no new recruitment or recontact. ADNI sites obtained ethical approval and written consent. CGGA reported approval KY2013-017-01 from Beijing Tiantan Hospital and written consent. AMP-AD source institutions obtained ethics approval and consent from participants or next of kin \citep{ref37}. TCGA data were de-identified under NCI and NHGRI human-subject protection and access policies \citep{ref44,ref45}. The University of British Columbia approved secondary analysis of VGH data under H20-02354, Brain Tumor Image Analysis (principal investigator Stephen Yip), and waived retrospective consent. Supplementary Methods S1.18 gives source-specific oversight details.
+
+\section*{Data availability}
+ADNI data are available through the \href{https://ida.loni.usc.edu/login.jsp?project=ADNI&page=HOME}{LONI Image and Data Archive}. AMP-AD Diverse Cohorts data are available through the \href{https://doi.org/10.7303/9618093}{AD Knowledge Portal}, Synapse dataset syn51732482 \citep{ref52}. The CGGA \texttt{mRNAseq\_325} dataset is available through the \href{https://www.cgga.org.cn/download.jsp}{Chinese Glioma Genome Atlas}. TCGA data are available through the \href{https://portal.gdc.cancer.gov/}{NCI Genomic Data Commons}. The public project repository provides provenance and checksums for the provider-organized TCGA workbook, for which redistribution permission has not been established. VGH participant-level records are held under institutional ethics and privacy restrictions. Controlled-access requests go to the corresponding author and require institutional and ethics approval.
+
+\section*{Code availability}
+The reference analyses used \href{https://github.com/junseoparkX/wrapevofs-package/releases/tag/v0.2.0}{WrapEvoFS v0.2.0} (BSD 3-Clause License). The optional development-only tolerance-calibration function is distributed in \href{https://pypi.org/project/wrapevofs/0.3.0/}{v0.3.0}. The \href{https://github.com/junseoparkX/wrapevofs-manuscript-reproducibility}{reproducibility repository} supplies analysis code, aggregate figure data, checksums and provenance manifests.
+
+\section*{Preprint}
+An earlier version of this study appeared on bioRxiv \citep{wrap_preprint}. This manuscript provides a worked example of the final choice and evaluates its sensitivity to independent searches and to changes in development-fold weights.
+
+\section*{Author information}
+Junseo Park, affiliated with Computer Science and Michael Smith Laboratories at the University of British Columbia (UBC), developed WrapEvoFS, implemented the analyses and prepared the radiomics data and figures.
+
+Emma Schmidt, affiliated with the UBC Division of Neurosurgery and Vancouver General Hospital, contributed imaging data and clinical metadata for the radiomics cohort and supported data curation and ethics documentation.
+
+Shuxin Chi, affiliated with Michael Smith Laboratories and UBC Biochemistry and Molecular Biology, coordinated the collaboration with the Vancouver General Hospital team and contributed imaging data, clinical metadata and ethics documentation.
+
+Mostafa Fatehi Hassanabad, affiliated with the UBC Division of Neurosurgery and Vancouver General Hospital, contributed the neurosurgical imaging data and clinical metadata and supported resources and data curation.
+
+Leonard J. Foster is a professor at UBC's Michael Smith Laboratories and Department of Biochemistry and Molecular Biology. He supervised the project and serves as co-corresponding author.
+
+Huan Zhong, affiliated with Michael Smith Laboratories and UBC Biochemistry and Molecular Biology, supervised the study, oversaw project administration and serves as the corresponding author.

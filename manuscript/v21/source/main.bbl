@@ -1,0 +1,153 @@
+\begin{thebibliography}{10}
+
+\bibitem{ref02}
+He Z, Yu W.
+\newblock Stable feature selection for biomarker discovery.
+\newblock Comput Biol Chem. 2010;34(4):215-25.
+
+\bibitem{ref03}
+Ein-Dor L, Kela I, Getz G, Givol D, Domany E.
+\newblock Outcome signature genes in breast cancer: is there a unique set?
+\newblock Bioinformatics. 2005;21(2):171-8.
+
+\bibitem{ref01}
+Ambroise C, McLachlan GJ.
+\newblock Selection bias in gene extraction on the basis of microarray
+  gene-expression data.
+\newblock Proc Natl Acad Sci USA. 2002;99(10):6562-6.
+
+\bibitem{ref06}
+Varma S, Simon R.
+\newblock Bias in error estimation when using cross-validation for model
+  selection.
+\newblock BMC Bioinformatics. 2006;7:91.
+
+\bibitem{ref08}
+Cawley GC, Talbot NLC.
+\newblock On over-fitting in model selection and subsequent selection bias in
+  performance evaluation.
+\newblock J Mach Learn Res. 2010;11:2079-107.
+
+\bibitem{ref09}
+Meinshausen N, B{\"u}hlmann P.
+\newblock Stability selection.
+\newblock J R Stat Soc Series B Stat Methodol. 2010;72(4):417-73.
+
+\bibitem{ref40}
+Abeel T, Helleputte T, Van~de Peer Y, Dupont P, Saeys Y.
+\newblock Robust biomarker identification for cancer diagnosis with ensemble
+  feature selection methods.
+\newblock Bioinformatics. 2010;26(3):392-8.
+
+\bibitem{bach_alternatives}
+Bach J, B{\"o}hm K.
+\newblock Alternative feature selection with user control.
+\newblock Int J Data Sci Anal. 2025;20:1305-27.
+
+\bibitem{cattelani_dosa}
+Cattelani L, Fortino V.
+\newblock Dual-stage optimizer for systematic overestimation adjustment applied
+  to multi-objective genetic algorithms for biomarker selection.
+\newblock Brief Bioinform. 2025;26(1):bbae674.
+
+\bibitem{ref44}
+{The Cancer Genome Atlas Research Network}.
+\newblock Comprehensive genomic characterization defines human glioblastoma
+  genes and core pathways.
+\newblock Nature. 2008;455:1061-8.
+
+\bibitem{ref45}
+{The Cancer Genome Atlas Research Network}.
+\newblock Comprehensive, integrative genomic analysis of diffuse lower-grade
+  gliomas.
+\newblock N Engl J Med. 2015;372:2481-98.
+
+\bibitem{ref10}
+Chen T, Guestrin C.
+\newblock XGBoost: A scalable tree boosting system.
+\newblock In: Proceedings of the 22nd ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining; 2016. p. 785-94.
+
+\bibitem{ref11}
+Kursa MB, Rudnicki WR.
+\newblock Feature selection with the Boruta package.
+\newblock J Stat Softw. 2010;36(11):1-13.
+
+\bibitem{ref13}
+Guyon I, Weston J, Barnhill S, Vapnik V.
+\newblock Gene selection for cancer classification using support vector
+  machines.
+\newblock Mach Learn. 2002;46:389-422.
+
+\bibitem{ref14}
+Breiman L.
+\newblock Random forests.
+\newblock Mach Learn. 2001;45:5-32.
+
+\bibitem{ref36}
+Nogueira S, Sechidis K, Brown G.
+\newblock On the stability of feature selection algorithms.
+\newblock J Mach Learn Res. 2018;18(174):1-54.
+
+\bibitem{ref46}
+Ceccarelli M, et~al.
+\newblock Molecular Profiling Reveals Biologically Discrete Subsets and
+  Pathways of Progression in Diffuse Glioma.
+\newblock Cell. 2016;164:550-63.
+
+\bibitem{ref37}
+Reddy JS, Heath L, Vander~Linden A, Allen M, et~al.
+\newblock Bridging the gap: Multi-omics profiling of brain tissue in
+  Alzheimer's disease and older controls in multi-ethnic populations.
+\newblock Alzheimer's \& Dementia. 2024;20(10):7174-92.
+
+\bibitem{ref20}
+Weiner MW, et~al.
+\newblock The Alzheimer's Disease Neuroimaging Initiative: progress report and
+  future plans.
+\newblock Alzheimers Dement. 2010;6(3):202-11.e7.
+
+\bibitem{ref21}
+Petersen RC, et~al.
+\newblock Alzheimer's Disease Neuroimaging Initiative (ADNI): clinical
+  characterization.
+\newblock Neurology. 2010;74(3):201-9.
+
+\bibitem{ref23}
+Xiong Y, Xiong Z, Cao H, Li C, Wanggou S, Li X.
+\newblock Multi-dimensional omics characterization in glioblastoma identifies
+  the purity-associated pattern and prognostic gene signatures.
+\newblock Cancer Cell Int. 2020;20:37.
+
+\bibitem{ref53}
+Hastie T, Tibshirani R, Friedman J.
+\newblock The Elements of Statistical Learning: Data Mining, Inference, and
+  Prediction.
+\newblock 2nd ed. New York: Springer; 2009.
+
+\bibitem{ref19}
+Lakens D.
+\newblock {Equivalence tests: a practical primer for t tests, correlations, and
+  meta-analyses}.
+\newblock Soc Psychol Personal Sci. 2017;8(4):355-62.
+
+\bibitem{ref07}
+Steyerberg EW, Harrell FEJ.
+\newblock Prediction models need appropriate internal, internal-external, and
+  external validation.
+\newblock J Clin Epidemiol. 2016;69:245-7.
+
+\bibitem{ref52}
+{AD Knowledge Portal}.
+\newblock Diverse Cohorts Study [database on the Internet]. AD Knowledge
+  Portal. 2026.
+\newblock Available from: \url{https://doi.org/10.7303/9618093}.
+
+\bibitem{wrap_preprint}
+Park J, Schmidt E, Chi S, Hassanabad MF, Foster LJ, Zhong H, et~al.
+\newblock {WrapEvoFS} enables auditable feature compression with
+  regret-constrained representative locking.
+\newblock bioRxiv [Preprint]. 2026:2026.09.28.755112.
+\newblock Version 1, 4 October 2026.
+
+\end{thebibliography}

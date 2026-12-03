@@ -1,0 +1,57 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Partition participants}
+
+Start with a participant-by-feature matrix, outcomes and participant identifiers. Before screening, assign each participant's records to development or evaluation. Withhold whole centers for leave-one-center-out assessment. Prespecify stage metrics, seeds, locking rule and tolerance, final estimator and evaluation contrasts.
+
+Fit preprocessing and each initial feature screen (Direct) using development participants. The three screens use an L1-penalized support vector machine (SVM-L1), XGBoost, and Boruta with a random forest (Boruta-RF), respectively \citep{ref10,ref11,ref13}. Each supplies an ordered set of features. The scoring folds reuse that set, so predictive performance requires separate evaluation \citep{ref06,ref08}. In the archived Alzheimer's Disease Neuroimaging Initiative (ADNI) analysis, mean balanced accuracy was the locking score (Supplementary Methods~S1.5 and S1.17 and Tables~S24, S26 and S27).
+
+\subsection{Generate and rescore candidates}
+
+Recursive feature elimination with cross-validation (RFECV) targets the smallest count $k^\ast$ attaining the best mean score on the capped elimination path. Independent genetic algorithm (GA) runs search binary masks over each Direct universe. Retain one run-best mask per seed. For selected features $F$ and mean search-fold score $\overline S_G(F)$, the corrected objective is
+\begin{equation}
+ Q(F)=\overline S_G(F)-\lambda\bigl|\lvert F\rvert-k^\ast\bigr|.
+ \label{eq:objective-comparison}
+\end{equation}
+Reference searches used $\lambda=0.015$, 50 individuals and 50 generations. Archived runs truncated Equation~\eqref{eq:objective-comparison} at zero. Corrected runs rank by the raw objective and shift weights only for parent sampling. Ties favor higher base score, smaller target deviation, fewer features and then smaller mask hash. Repair empty chromosomes by activating one uniformly sampled feature.
+
+Rescore the retained masks on identical stratified development folds using a common metric and random-forest specification \citep{ref14}. Save each candidate's estimator seed and its larger-is-better validation score $s_{r\ell}$ on each of $K$ folds. Compute
+\begin{equation}
+ L_r=K^{-1}\sum_{\ell=1}^K s_{r\ell},\qquad
+ R_r=\max_j L_j-L_r,\qquad
+ E_\delta=\{r:R_r\leq\delta\}.
+ \label{eq:regret-eligibility}
+\end{equation}
+Here $L_r$ is the locking score, $R_r$ its empirical regret and $E_\delta$ the eligible pool. Nested TCGA and corrected AMP-AD prespecified $\delta=0.01$, one percentage point of mean development area under the receiver operating characteristic curve (AUROC). Varying $\delta$ in archived AMP-AD and CGGA banks shows how pool size, overlap and the selected score gap change (Supplementary Fig.~S4). Equation~\eqref{eq:regret-eligibility} bounds the observed within-bank gap. The difference in predictive loss on future participants remains unknown.
+
+\subsection{Freeze one observed feature set}
+
+Reject empty banks or masks, nonfinite scores and inconsistent feature universes. A score maximizer qualifies for every $\delta\geq0$. Select a singleton directly and record its mean overlap as undefined. Otherwise, for eligible feature set $F_r$ calculate
+\begin{equation}
+ \overline J_r=\frac{1}{|E_\delta|-1}
+ \sum_{\substack{s\in E_\delta\\s\ne r}}
+ \frac{|F_r\cap F_s|}{|F_r\cup F_s|}.
+ \label{eq:eligible-medoid}
+\end{equation}
+Select the eligible mask maximizing Equation~\eqref{eq:eligible-medoid}. Break ties by higher $L_r$, fewer features and then the lexicographically smallest SHA-256 digest of the mask bytes in canonical feature order. Duplicate masks retain their votes. Among otherwise identical winners, the smallest run identifier records provenance. Freeze the mask, scores, eligibility, tie path, folds, seeds and configuration before fitting the final estimator on all development participants (Supplementary Methods~S1.1--S1.4 and Tables~S24--S25).
+
+Report the feature count and compare compression ($1-|F|/p$ for $p$ Direct features) with the empirical score gap across locking rules (Supplementary Fig.~S3). For nonsingleton pools, report mean Jaccard gain over highest-score selection. Pairwise Jaccard and the chance-corrected Nogueira coefficient \citep{ref36} describe agreement across seeds on fixed participants. Between-fold Jaccard measures sensitivity to training participants.
+
+\subsection{Evaluate held-out predictions}
+
+TCGA GBM/LGG included 491 participants with four historical histological diagnoses, 20,118 RNA-seq predictors and 5,000 somatic copy-number predictors from a provider's label-independent variance filter preceding outer cross-validation \citep{ref44,ref45,ref46}. Across two stratified five-fold repeats, each outer-training partition supplied imputation, variance filtering, Direct screening (up to 100 features), RFECV, five GA runs (seeds 42--46), five-fold rescoring and locking. The 30 banks yielded 150 candidates without outer-test access. A common final seed and 500-tree forest within each fold and branch provided predictions for Direct, RFECV-only, highest-score, top-three medoid, full-bank medoid and regret-constrained medoid selections. We averaged repeat-specific out-of-fold macro one-versus-rest AUROCs. Nominal 95\% percentile intervals for performance and paired locked-minus-comparator differences used 2,000 class-stratified participant bootstrap resamples (seed 42), retaining both repeat predictions per person. Intervals condition on the fitted models and splits. Supplementary Methods~S1.9 and S1.14 and Tables~S6 and S31 detail matched selectors, random masks and the retrospective half-split diagnostic.
+
+In AMP-AD, 527 participants represented four centers \citep{ref37}. We froze 24 corrected signatures (four centers, three screens, two caps), a 150-tree forest and the bootstrap plan before evaluating each held-out center once. Primary macro one-versus-rest AUROC pooled predictions across centers. Paired 95\% intervals used 2,000 participant resamples within center and class (seed 42). A post hoc analysis equally weighted within-center contrasts. Archived comparators differed in candidate generation and locking (Supplementary Methods~S1.7 and Table~S30). Their pooled performance across feature-count caps (Supplementary Fig.~S13) and feature recurrence across centers (Supplementary Fig.~S14) describe the original configuration.
+
+Two of 529 matched AMP-AD profiles lacked a mappable stage code (bScore). Stages 0--II, III--IV and V--VI defined the low, moderate and high outcome categories. The primary classifier treated these as categories. Secondary analyses used their order (codes 0, 1 and 2) to calculate quadratically weighted kappa, mean absolute category error and the frequency of errors between the two extremes. These analyses used archived Direct and top-three medoid predictions at three caps, with the same center-by-class bootstrap stratification (Supplementary Tables~S11--S12).
+
+The ADNI-derived source data were obtained from the Alzheimer's Disease Neuroimaging Initiative database (\url{https://adni.loni.usc.edu/}). ADNI was launched in 2003 as a public--private partnership led by Principal Investigator Michael W. Weiner, MD, to evaluate whether serial imaging, biological markers, and clinical and neuropsychological assessment can jointly measure progression of mild cognitive impairment and early Alzheimer's disease \citep{ref20,ref21}. Fixed development and held-out sample sizes were 532 and 133 in ADNI, 214 and 92 in the Chinese Glioma Genome Atlas (CGGA) \citep{ref23}, and 137 and 60 in Vancouver General Hospital (VGH) radiomics. Both VGH feature spaces used the same participants. The CGGA and VGH analyses predicted MGMT promoter methylation.
+
+On the archived CGGA split we evaluated forest tuning (Supplementary Fig.~S21) and compared the selected signatures with size-matched random subsets and Elastic Net (Supplementary Fig.~S23). Stage timings came from the original target-guided searches (Supplementary Fig.~S22).
+
+\subsection{Test locking across banks}
+
+In simulation, four rules used identical banks with noisy observed scores and hidden utility. At $R=5$ and $\delta=0.01$, 162 equally weighted scenarios varied topology, heterogeneity, proxy strength and noise (10,000 banks each). Failure meant hidden utility more than 0.02 below the bank maximum. Sensitivities brought the total to 4,995,000 banks across 513 scenarios (Supplementary Methods~S1.10 and Table~S23).
+
+A protocol frozen before generation allocated 240 CPU searches on one TCGA training partition (392 participants) across three screens and four independent 20-seed banks per screen. At fixed $\delta=0.01$ and nested prefixes of 5, 10 and 20 seeds, we compared locked-minus-highest-score Jaccard across six overlapping bank pairs. Primary forest scores used candidate-specific seeds. Secondary scores shared seed 342. Exploratory tolerance calibration regrouped the same runs into five-candidate banks \citep{ref53}. Its grid rule, developed on the first 120 candidates and frozen before inspecting the remaining 120, maximized cross-bank Jaccard subject to a development-score floor one estimated standard error below the zero-tolerance mean. Separate fold-score reweighting used 54 fixed TCGA and AMP-AD banks (Supplementary Methods~S1.12, S1.15 and S1.16 and Tables~S29, S32 and S33).
